@@ -256,6 +256,8 @@ C-------- check for well-posedness
            GO TO 24          
           ENDIF
 C
+          IRUN = IR
+          
           INFO = 1
           CALL EXEC(NITMAX,INFO,IR)
           IF(.NOT.LSOL) GO TO 24
