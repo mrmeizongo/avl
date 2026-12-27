@@ -37,6 +37,14 @@ C
 C
 C      
       VERSION = 3.52
+
+C---- Check for version argument
+      CALL GETARG0(1,FNNEW)
+
+      IF(FNNEW.EQ.'--version'.OR.FNNEW.EQ.'-v') THEN
+        WRITE(*,'(A,F0.2)') 'AVL ', VERSION
+        STOP
+      ENDIF
 C
  1000 FORMAT(A)
 C
