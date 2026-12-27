@@ -86,6 +86,7 @@ C
  1052 FORMAT(
      &  /'  C1  set level or banked  horizontal flight constraints'
      &  /'  C2  set steady pitch rate (looping) flight constraints'
+     &  /'  RS  reset all variables and constraints               '
      &  /'  M odify parameters                                    '
      & //' "#" select  run case          L ist defined run cases   '
      &  /'  +  add new run case          S ave run cases to file   '
@@ -257,7 +258,7 @@ C-------- check for well-posedness
           ENDIF
 C
           IRUN = IR
-          
+
           INFO = 1
           CALL EXEC(NITMAX,INFO,IR)
           IF(.NOT.LSOL) GO TO 24
@@ -329,6 +330,14 @@ C
         ENDDO
         GO TO 30
 C
+C------------------------------------------------------
+      ELSE IF(COMAND.EQ.'RS') THEN
+
+        CALL RESETCASE(IRUN)
+
+        WRITE(*,*) 'Run case reset successfully'
+
+        GO TO 800
 C------------------------------------------------------
       ELSE IF(COMAND.EQ.'I   ') THEN
 C------ clear operating parameters
@@ -851,6 +860,51 @@ C
       GO TO 800
 C
       END ! OPER
+
+
+
+
+      SUBROUTINE RESETCASE(IR)
+      INCLUDE 'AVL.INC'
+      INTEGER IR
+
+C---- Reset operating variables
+      CALL VARINI
+
+C---- Restore default constraint assignments
+      ICON(IVALFA,IR) = ICALFA
+      ICON(IVBETA,IR) = ICBETA
+      ICON(IVROTX,IR) = ICROTX
+      ICON(IVROTY,IR) = ICROTY
+      ICON(IVROTZ,IR) = ICROTZ
+
+C---- Restore direct control surface constraints
+      DO N = 1, NCONTROL
+        ICON(IVTOT+N,IR) = ICTOT+N
+      ENDDO
+
+C---- Reset all constraint values
+      DO IC = 1, NCTOT
+        CONVAL(IC,IR) = 0.0
+      ENDDO
+
+C---- Reset stored operating parameters
+      PARVAL(IPALFA,IR) = 0.0
+      PARVAL(IPBETA,IR) = 0.0
+      PARVAL(IPROTX,IR) = 0.0
+      PARVAL(IPROTY,IR) = 0.0
+      PARVAL(IPROTZ,IR) = 0.0
+      PARVAL(IPCL,IR)   = 0.0
+
+C---- Clear trim status and invalidate previous results
+      ITRIM(IR) = 0
+      NEIGEN(IR) = 0
+      LSOL = .FALSE.
+      LSEN = .FALSE.
+      LOBVEL = .FALSE.
+
+      RETURN
+      END
 
 
 
