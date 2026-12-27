@@ -1,0 +1,8 @@
+bin/*.o
+bin/*.exe
+
+eispack/*.o
+eispack/*.a
+
+plotlib/*.o
+plotlib/*.a
