@@ -103,31 +103,32 @@ AVL can also be built for Windows using the MinGW or MSYS2 compilers and tools
 
 1) Build the plot library in  ./plotlib  ...
 
- % cd plotlib
- % make (displays current make options for system (gfortran,ifort,mingw)
- % make (system)          (creates libPlt.a)
+ % cd plotlib  
+ % make (displays current make options for system (gfortran,ifort,mingw)  
+ % make (system)          (creates libPlt.a)  
 
- Or if that does not work...
- % edit Makefile and config.make for your system (set compiler flags for your system)
- % make                   (creates libPlt.a)
+ Or if that does not work...  
+ % edit Makefile and config.make for your system (set compiler flags for your system)  
+ % make                   (creates libPlt.a)  
 
 
 2) Build Eispack library in ./eispack  ...
 
- % cd eispack
- % make -f Makefile.xxx   (where xxx is gfortran, ifort or mingw)
+ % cd eispack  
+ % make -f Makefile.xxx   (where xxx is gfortran, ifort or mingw)  
 
- Or if that does not work...
- % edit Makefile.xxx  (set compiler flags for your system)
- % make           (creates eispack.a)
+ Or if that does not work...  
+ % edit Makefile.xxx  (set compiler flags for your system)  
+ % make           (creates eispack.a)  
 
 3) Build AVL in ./bin  ...
- % cd bin
- % make -f Makefile.xxx avl   (where xxx is gfortran, ifort or mingw)
 
- Or if that does not work...
- % edit Makefile.xxx and save as Makefile  (set compiler flags for your system)
- % make avl
+ % cd bin  
+ % make -f Makefile.xxx avl   (where xxx is gfortran, ifort or mingw)  
+
+ Or if that does not work...  
+ % edit Makefile.xxx and save as Makefile  (set compiler flags for your system)  
+ % make avl  
 
 
 The executable will appear in the bin/ directory.
@@ -138,8 +139,8 @@ The executable will appear in the bin/ directory.
 User Guide is in the  avl_doc.txt  file.  If impatient, you can just
 run AVL in the runs/ directory, which contains a few input files:
 
- % cd runs
- % ../bin/avl vanilla
+ % cd runs  
+ % ../bin/avl vanilla  
 
 The files  session1.txt, session2.txt  contain keyboard input examples.
 
